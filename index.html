@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubu Cakes &amp; Cookies | Freshly Baked Cakes and Cookies</title>
+<meta name="description" content="Homemade cakes and cookies, freshly baked with love. Order online from Bubu Cakes &amp; Cookies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ===== NAVIGATION (text in data-i18n is set from script.js) ===== -->
+<header class="nav">
+  <a href="#home" class="logo">🧁 <span data-cfg="businessName"></span></a>
+  <div class="tools">
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="ms">Bahasa Melayu</option>
+      <option value="zh">简体中文</option><option value="ta">தமிழ்</option>
+    </select>
+    <button id="cartBtn" class="cartbtn" aria-label="Cart">🛒<span id="count">0</span></button>
+    <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
+  <nav id="menu">
+    <a href="#home" data-i18n="nav.home"></a><a href="#about" data-i18n="nav.about"></a>
+    <a href="#products" data-i18n="nav.products"></a><a href="#gallery" data-i18n="nav.gallery"></a>
+    <a href="#contact" data-i18n="nav.contact"></a>
+  </nav>
+</header>
+
+<main>
+<!-- ===== HOME ===== -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1 data-i18n="hero.title"></h1>
+    <p data-i18n="hero.text"></p>
+    <a class="btn dark" href="#products" data-i18n="hero.explore"></a>
+    <a class="btn pink" href="#products" data-i18n="hero.order"></a>
+  </div>
+  <div class="hero-art" role="img" aria-label="Cakes, cookies and cupcakes"><span>🎂</span><span>🍪</span><span>🧁</span></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="sec alt">
+  <div class="about">
+    <div class="about-art" role="img" aria-label="Baking">👩‍🍳🥧</div>
+    <div><h2 data-i18n="about.title"></h2><p data-i18n="about.text"></p><p data-i18n="about.text2"></p></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS (cards are built by script.js from the PRODUCTS list) ===== -->
+<section id="products" class="sec">
+  <h2 data-i18n="prod.title"></h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" class="sec alt">
+  <h2 data-i18n="gal.title"></h2>
+  <div class="gallery" id="galleryGrid"></div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="sec">
+  <h2 data-i18n="why.title"></h2>
+  <div class="grid why">
+    <div class="card pad"><div class="ico">🥐</div><h3 data-i18n="w1.t"></h3><p data-i18n="w1.d"></p></div>
+    <div class="card pad"><div class="ico">🌾</div><h3 data-i18n="w2.t"></h3><p data-i18n="w2.d"></p></div>
+    <div class="card pad"><div class="ico">💗</div><h3 data-i18n="w3.t"></h3><p data-i18n="w3.d"></p></div>
+    <div class="card pad"><div class="ico">⭐</div><h3 data-i18n="w4.t"></h3><p data-i18n="w4.d"></p></div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS (sample text: replace with real reviews) ===== -->
+<section class="sec alt">
+  <h2 data-i18n="test.title"></h2>
+  <div class="slider" aria-live="polite">
+    <button class="arrow" id="prev" aria-label="Previous">‹</button>
+    <div class="slides">
+      <figure class="slide on"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-i18n="t1"></blockquote><figcaption>Aisyah R.</figcaption></figure>
+      <figure class="slide"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-i18n="t2"></blockquote><figcaption>Daniel L.</figcaption></figure>
+      <figure class="slide"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote data-i18n="t3"></blockquote><figcaption>Priya S.</figcaption></figure>
+    </div>
+    <button class="arrow" id="next" aria-label="Next">›</button>
+  </div>
+  <p class="note" data-i18n="test.sample"></p>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="sec">
+  <h2 data-i18n="contact.title"></h2>
+  <div class="contact">
+    <div class="card pad">
+      <h3 data-cfg="businessName"></h3>
+      <p>📞 <span data-cfg="phone"></span></p>
+      <p>✉️ <span data-cfg="email"></span></p>
+      <p>📍 <span data-cfg="address"></span></p>
+      <p><a href="#" data-cfg-link="instagram">Instagram</a> · <a href="#" data-cfg-link="facebook">Facebook</a></p>
+      <a class="btn wa" id="waBtn" target="_blank" rel="noopener" data-i18n="c.wa"></a>
+    </div>
+    <form class="card pad" id="form" novalidate>
+      <label>
+        <span data-i18n="c.name"></span><input name="name" autocomplete="name"><small class="err"></small>
+      </label>
+      <label><span data-i18n="c.email"></span><input name="email" type="email" autocomplete="email"><small class="err"></small></label>
+      <label><span data-i18n="c.phone"></span><input name="phone" type="tel" autocomplete="tel"><small class="err"></small></label>
+      <label><span data-i18n="c.msg"></span><textarea name="msg" rows="4"></textarea><small class="err"></small></label>
+      <button class="btn dark" type="submit" data-i18n="c.send"></button>
+      <p id="formOk" class="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot">
+    <div><div class="logo">🧁 <span data-cfg="businessName"></span></div><p data-i18n="foot.desc"></p></div>
+    <div><h3 data-i18n="foot.links"></h3>
+      <a href="#home" data-i18n="nav.home"></a><a href="#products" data-i18n="nav.products"></a><a href="#contact" data-i18n="nav.contact"></a></div>
+    <div><h3 data-i18n="foot.contact"></h3><p data-cfg="phone"></p><p data-cfg="email"></p></div>
+  </div>
+  <p class="copy">© <span id="year"></span> <span data-cfg="businessName"></span>. <span data-i18n="foot.rights"></span></p>
+</footer>
+<button id="toTop" class="totop" aria-label="Back to top">↑</button>
+
+<!-- ===== CART DRAWER, LIGHTBOX, TOAST ===== -->
+<div id="overlay" class="overlay"></div>
+<aside id="cart" class="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="drawer-head"><h3 data-i18n="cart.title"></h3><button id="closeCart" aria-label="Close">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="totals" id="cartTotals"></div>
+  <button class="btn wa" id="checkout" data-i18n="cart.checkout"></button>
+</aside>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" hidden><button id="closeLb" aria-label="Close">✕</button><div id="lbBody"></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
